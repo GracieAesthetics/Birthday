@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Mercy!</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style id="app-style">
+    :root {
+      --pink: #ff69b4;
+      --light-pink: #ffb6c1;
+      --white: #ffffff;
+      --black: #000000;
+      --grey: #333333;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--white);
+      color: var(--grey);
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .hero {
+      background: linear-gradient(135deg, var(--light-pink) 0%, var(--pink) 100%);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 5rem;
+      color: var(--white);
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      margin-bottom: 1rem;
+      opacity: 0;
+      transform: translateY(-50px);
+      animation: fadeInDown 1.5s forwards;
+    }
+    
+    @keyframes fadeInDown {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .birthday-subtitle {
+      font-size: 1.8rem;
+      color: var(--white);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeIn 2s 0.5s forwards;
+    }
+    
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    
+    .countdown {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 2rem;
+    }
+    
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      padding: 1rem;
+      min-width: 80px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      opacity: 0;
+      animation: fadeIn 2s 1s forwards;
+    }
+    
+    .countdown-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--pink);
+    }
+    
+    .countdown-label {
+      font-size: 0.8rem;
+      color: var(--black);
+      text-transform: uppercase;
+    }
+    
+    .btn-celebrate {
+      background-color: var(--white);
+      color: var(--pink);
+      border: none;
+      border-radius: 30px;
+      padding: 12px 30px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      opacity: 0;
+      animation: fadeIn 2s 1.5s forwards;
+    }
+    
+    .btn-celebrate:hover {
+      transform: scale(1.05);
+      background-color: var(--black);
+      color: var(--white);
+    }
+
+    /* Sections */
+    .section {
+      padding: 5rem 2rem;
+      position: relative;
+    }
+    
+    .section-title {
+      font-size: 2.5rem;
+      color: var(--pink);
+      margin-bottom: 2rem;
+      text-align: center;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    /* Birthday Message */
+    .message-section {
+      background-color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .message-container {
+      max-width: 800px;
+      background-color: rgba(255, 182, 193, 0.1);
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      position: relative;
+    }
+    
+    .message-container:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      border: 2px solid var(--light-pink);
+      box-sizing: border-box;
+      pointer-events: none;
+    }
+    
+    .message-text {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      white-space: pre-line;
+      min-height: 200px;
+    }
+
+    /* Gallery Section */
+    .gallery-section {
+      background-color: #f9f9f9;
+      text-align: center;
+    }
+    
+    .gallery-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+    }
+    
+    .gallery-item {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      height: 250px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    
+    .gallery-item:hover {
+      transform: translateY(-5px);
+    }
+    
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .gallery-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .gallery-nav {
+      font-size: 2rem;
+      color: var(--pink);
+      background: none;
+      border: none;
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+    }
+    
+    .gallery-nav:hover {
+      opacity: 1;
+    }
+    
+    .gallery-prev {
+      left: -40px;
+    }
+    
+    .gallery-next {
+      right: -40px;
+    }
+
+    /* Guestbook Section */
+    .guestbook-section {
+      background: linear-gradient(to bottom, #fff 0%, #ffb6c1 100%);
+    }
+    
+    .guestbook-form {
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      background-color: var(--white);
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    
+    .guestbook-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .guestbook-item {
+      background-color: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .guestbook-content {
+      padding: 1rem;
+    }
+    
+    .guestbook-name {
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    
+    .guestbook-message {
+      font-size: 0.9rem;
+      color: var(--grey);
+    }
+    
+    .guestbook-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    /* Audio Player 
+    .audio-player {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: rgba(0,0,0,0.8);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+    }
+    
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .audio-play, .audio-pause {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    
+    .audio-title {
+      color: var(--white);
+      margin: 0;
+      font-size: 0.9rem;
+    }
+    
+    .audio-volume {
+      width: 100px;
+    }*/
+
+    /* Navigation Buttons */
+    .nav-buttons {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 100;
+    }
+    
+    .nav-button {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      color: var(--pink);
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-button:hover {
+      background-color: var(--pink);
+      color: var(--white);
+      transform: scale(1.1);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+    
+    .lightbox-content {
+      max-width: 80%;
+      max-height: 80%;
+      position: relative;
+    }
+    
+    .lightbox-content img,
+    .lightbox-content video {
+      max-width: 100%;
+      max-height: 80vh;
+      display: block;
+    }
+    
+    .lightbox-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      color: var(--white);
+      font-size: 2rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Confetti Animation */
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 3.5rem;
+      }
+      
+      .countdown {
+        gap: 10px;
+      }
+      
+      .countdown-item {
+        min-width: 60px;
+        padding: 0.7rem;
+      }
+      
+      .countdown-number {
+        font-size: 1.5rem;
+      }
+      
+      .section {
+        padding: 3rem 1rem;
+      }
+      
+      .gallery-nav {
+        top: auto;
+        bottom: -50px;
+        transform: none;
+      }
+      
+      .gallery-prev {
+        left: 30%;
+      }
+      
+      .gallery-next {
+        right: 30%;
+      }
+      
+      .nav-buttons {
+        display: none;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      
+      .birthday-subtitle {
+        font-size: 1.2rem;
+      }
+      
+      .countdown-item {
+        min-width: 50px;
+        padding: 0.5rem;
+      }
+      
+      .countdown-number {
+        font-size: 1.2rem;
+      }
+      
+      .btn-celebrate {
+        font-size: 1rem;
+        padding: 10px 25px;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section with Countdown -->
+  <section id="hero" class="hero">
+    <h1 class="hero-title">Happy Birthday Mercy!</h1>
+    <p class="birthday-subtitle">Celebrating your special day with love!</p>
+    
+    <div class="countdown">
+      <div class="countdown-item">
+        <div id="days" class="countdown-number">00</div>
+        <div class="countdown-label">Days</div>
+      </div>
+      <div class="countdown-item">
+        <div id="hours" class="countdown-number">00</div>
+        <div class="countdown-label">Hours</div>
+      </div>
+      <div class="countdown-item">
+        <div id="minutes" class="countdown-number">00</div>
+        <div class="countdown-label">Minutes</div>
+      </div>
+      <div class="countdown-item">
+        <div id="seconds" class="countdown-number">00</div>
+        <div class="countdown-label">Seconds</div>
+      </div>
+    </div>
+    
+    <button id="celebrate-btn" class="btn-celebrate">Celebrate! 🎉</button>
+  </section>
+
+  <!-- Birthday Message Section -->
+  <section id="message" class="section message-section">
+    <h2 class="section-title">Birthday Message</h2>
+    <div class="message-container">
+      <p id="message-text" class="message-text"></p>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Section -->
+  <section id="gallery" class="section gallery-section">
+    <h2 class="section-title">Photo Gallery</h2>
+    <div class="gallery-container">
+      <div class="row" id="gallery-content">
+        <div class="col-md-4">
+          <div class="gallery-item">
+            <img src="Sisters.jpg" class="gallery-img" alt="Birthday Balloons">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="gallery-item">
+            <img src="Sunkissed.jpg" class="gallery-img" alt="Birthday Cake">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="gallery-item">
+            <img src="Browncloth.jpg" class="gallery-img" alt="Birthday Celebration">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="gallery-item">
+            <img src="Unaware.jpg" class="gallery-img" alt="Happy Moment">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="gallery-item">
+            <img src="Staircase.jpg" class="gallery-img" alt="Birthday Gift">
+          </div>
+        </div>
+         <div class="col-md-4">
+          <div class="gallery-item">
+            <img src="praying.jpg" class="gallery-img" alt="Birthday Gift">
+          </div>
+        </div>
+      </div>
+      <button class="gallery-nav gallery-prev">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="gallery-nav gallery-next">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </section>
+
+
+  <!-- Navigation Buttons -->
+  <div class="nav-buttons">
+    <a href="#hero" class="nav-button" title="Top">
+      <i class="fas fa-home"></i>
+    </a>
+    <a href="#message" class="nav-button" title="Birthday Message">
+      <i class="fas fa-envelope"></i>
+    </a>
+    <a href="#gallery" class="nav-button" title="Photo Gallery">
+      <i class="fas fa-images"></i>
+    </a>
+
+    <button id="confetti-btn" class="nav-button" title="Celebrate">
+      <i class="fas fa-birthday-cake"></i>
+    </button>
+  </div>
+
+  <!-- Lightbox for Gallery Items -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close">&times;</button>
+      <div id="lightbox-media"></div>
+    </div>
+  </div>
+
+  <!-- Canvas for Confetti -->
+  <canvas id="confetti-canvas" class="confetti"></canvas>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+  <script id="app-script">
+    document.addEventListener('DOMContentLoaded', function() {
+      // Set Birthday Date (tomorrow)
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      tomorrow.setHours(0, 0, 0, 0);
+      
+      // Countdown Timer
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = tomorrow - now;
+        
+        // If birthday has arrived
+        if (distance < 0) {
+          document.getElementById('days').innerText = '00';
+          document.getElementById('hours').innerText = '00';
+          document.getElementById('minutes').innerText = '00';
+          document.getElementById('seconds').innerText = '00';
+          
+          // Change subtitle
+          document.querySelector('.birthday-subtitle').innerText = "It's your special day today!";
+          
+          // Auto-trigger confetti
+          triggerConfetti();
+          return;
+        }
+        
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        document.getElementById('days').innerText = days.toString().padStart(2, '0');
+        document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+        document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+        document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+      }
+      
+      setInterval(updateCountdown, 1000);
+      updateCountdown();
+      
+      // Confetti Effect
+      function triggerConfetti() {
+        const duration = 5 * 1000;
+        const animationEnd = Date.now() + duration;
+        const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+        
+        function randomInRange(min, max) {
+          return Math.random() * (max - min) + min;
+        }
+        
+        const interval = setInterval(function() {
+          const timeLeft = animationEnd - Date.now();
+          
+          if (timeLeft <= 0) {
+            return clearInterval(interval);
+          }
+          
+          const particleCount = 50 * (timeLeft / duration);
+          
+          // Since particles fall down, start a bit higher than random
+          confetti(Object.assign({}, defaults, { 
+            particleCount, 
+            origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } 
+          }));
+          confetti(Object.assign({}, defaults, { 
+            particleCount, 
+            origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } 
+          }));
+        }, 250);
+      }
+      
+      // Trigger confetti on page load
+      setTimeout(triggerConfetti, 1000);
+      
+      // Celebrate button
+      document.getElementById('celebrate-btn').addEventListener('click', triggerConfetti);
+      document.getElementById('confetti-btn').addEventListener('click', triggerConfetti);
+      
+      // Typed.js for message animation
+      const birthdayMessage = `Dear Mercy,
+
+      Happy Birthday to the most amazing sister in the world! Today is all about celebrating you and the incredible person you are.
+
+      From our childhood memories to the beautiful moments we share today, you've always been my rock and inspiration. Your kindness, strength, and joy light up the lives of everyone around you.
+
+      I'm so grateful to have you as my sister. Your smile brightens my darkest days, and your wisdom guides me when I'm lost. You deserve all the happiness in the world today and always.
+
+      Thank you for being you – loving, caring, and absolutely wonderful. I cherish every moment we spend together(and i must say i miss your gist).
+
+      Wishing you a day filled with laughter, love, and beautiful memories. May this year bring you everything your heart desires.
+
+      And always have it in mind that Tenny is rooting for you.
+
+      With all my love,
+      Your siblings Teniola $ Wonuola ❤️`;
+      
+      new Typed('#message-text', {
+        strings: [birthdayMessage],
+        typeSpeed: 20,
+        startDelay: 500,
+        showCursor: true
+      });
+      
+      // Audio Player
+      const bgMusic = document.getElementById('bg-music');
+      const playButton = document.getElementById('audio-play');
+      const pauseButton = document.getElementById('audio-pause');
+      const volumeControl = document.querySelector('.audio-volume');
+
+      playButton.addEventListener('click', function() {
+        bgMusic.play().then(() => {
+          playButton.style.display = 'none';
+          pauseButton.style.display = 'block';
+        }).catch(error => {
+          console.warn('Audio play interrupted or failed:', error);
+        });
+      });
+
+      pauseButton.addEventListener('click', function() {
+        bgMusic.pause();
+        pauseButton.style.display = 'none';
+        playButton.style.display = 'block';
+      });
+
+      volumeControl.addEventListener('input', function() {
+        bgMusic.volume = volumeControl.value;
+      });
+      
+      // Gallery Lightbox
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxContent = document.getElementById('lightbox-media');
+      const lightboxClose = document.querySelector('.lightbox-close');
+      
+      galleryItems.forEach(item => {
+        item.addEventListener('click', function() {
+          lightbox.style.display = 'flex';
+          
+          if (this.querySelector('img')) {
+            const img = document.createElement('img');
+            img.src = this.querySelector('img').src;
+            lightboxContent.innerHTML = '';
+            lightboxContent.appendChild(img);
+          } else if (this.querySelector('video')) {
+            const video = document.createElement('video');
+            video.src = this.querySelector('video').querySelector('source').src;
+            video.controls = true;
+            video.autoplay = true;
+            lightboxContent.innerHTML = '';
+            lightboxContent.appendChild(video);
+          }
+        });
+      });
+      
+      lightboxClose.addEventListener('click', function() {
+        lightbox.style.display = 'none';
+        const video = lightboxContent.querySelector('video');
+        if (video) video.pause();
+      });
+      
+      // Smooth Scrolling for Navigation
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const target = document.querySelector(this.getAttribute('href'));
+          if (!target) return;
+          
+          window.scrollTo({
+            top: target.offsetTop,
+            behavior: 'smooth'
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
